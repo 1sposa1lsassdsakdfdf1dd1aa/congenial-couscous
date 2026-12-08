@@ -3,119 +3,165 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<meta name="theme-color" content="#202124">
 <title>404 Not Found</title>
 
 <style>
 * {
     box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
 }
 
 html, body {
     margin: 0;
+    padding: 0;
     width: 100%;
     min-height: 100%;
     background: #202124;
     color: #9aa0a6;
-    font-family: Arial, Roboto, sans-serif;
+    font-family: Roboto, "Arial", sans-serif;
 }
 
 body {
     min-height: 100vh;
+    min-height: 100dvh;
+    overflow: hidden;
 }
 
-.page {
-    padding: 0 46px;
-    padding-top: 190px;
-    max-width: 850px;
+.error-page {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 500px;
+    background: #202124;
 }
 
-.icon {
+/* Broken file icon */
+.file-icon {
+    position: absolute;
+    left: 6.65%;
+    top: 14.35%;
     width: 70px;
-    height: 90px;
-    margin-bottom: 95px;
+    height: 85px;
 }
 
-h1 {
+.file-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+/* Main heading */
+.heading {
+    position: absolute;
+    left: 6.65%;
+    right: 6%;
+    top: 28.0%;
+
+    margin: 0;
+    color: #9aa0a6;
     font-size: 38px;
-    line-height: 1.42;
     font-weight: 400;
-    color: #9aa0a6;
-    margin: 0 0 32px;
+    line-height: 1.42;
+    letter-spacing: -0.8px;
 }
 
+/* Description */
 .description {
-    font-size: 27px;
-    line-height: 1.5;
-    margin: 0 0 8px;
+    position: absolute;
+    left: 6.65%;
+    right: 5%;
+    top: 38.25%;
+
+    margin: 0;
     color: #9aa0a6;
+    font-size: 27px;
+    font-weight: 400;
+    line-height: 1.5;
 }
 
-.url {
+/* Requested URL */
+.request-url {
+    position: absolute;
+    left: 6.65%;
+    right: 6%;
+    top: 41.75%;
+
+    margin: 0;
+    color: #bdc1c6;
     font-size: 27px;
     font-weight: 600;
-    color: #bdc1c6;
+    line-height: 1.45;
     overflow-wrap: anywhere;
-    margin-bottom: 36px;
 }
 
-.error {
-    font-size: 23px;
-    color: #9aa0a6;
+/* Error status */
+.error-code {
+    position: absolute;
+    left: 6.65%;
+    top: 47.1%;
+
     margin: 0;
+    color: #9aa0a6;
+    font-size: 23px;
+    font-weight: 400;
 }
 
-.reload {
-    position: fixed;
-    bottom: 62px;
-    left: 6.7%;
-    width: 86.6%;
-    height: 98px;
-    border: none;
+/* Reload button */
+.reload-button {
+    position: absolute;
+    left: 6.65%;
+    bottom: 4.0%;
+
+    width: 86.7%;
+    height: 7.15%;
+    min-height: 65px;
+    max-height: 98px;
+
+    border: 0;
+    outline: none;
     border-radius: 50px;
+
     background: #8ab4f8;
     color: #202124;
+
+    font-family: inherit;
     font-size: 25px;
     font-weight: 500;
+
     cursor: pointer;
 }
 
-.reload:active {
+.reload-button:active {
     background: #aecbfa;
 }
 
-@media (max-width: 600px) {
-    .page {
-        padding: 190px 46px 180px;
-    }
-
-    h1 {
-        font-size: 37px;
+/* Small screens */
+@media (max-width: 380px) {
+    .heading {
+        font-size: 32px;
     }
 
     .description,
-    .url {
-        font-size: 26px;
+    .request-url {
+        font-size: 22px;
     }
 
-    .reload {
-        height: 98px;
-        bottom: 62px;
+    .error-code {
+        font-size: 20px;
     }
 }
 
-@media (max-height: 750px) {
-    .page {
-        padding-top: 100px;
+/* Larger phones */
+@media (min-width: 600px) {
+    .heading {
+        max-width: 700px;
     }
 
-    .icon {
-        margin-bottom: 55px;
-    }
-
-    .reload {
-        bottom: 25px;
-        height: 65px;
+    .description,
+    .request-url {
+        max-width: 750px;
     }
 }
 </style>
@@ -123,53 +169,71 @@ h1 {
 
 <body>
 
-<main class="page">
+<main class="error-page">
 
-    <svg class="icon" viewBox="0 0 72 90"
-         fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Broken document icon -->
+    <div class="file-icon">
+        <svg viewBox="0 0 72 90"
+             xmlns="http://www.w3.org/2000/svg"
+             fill="none">
 
-        <path d="M5 5H49L67 23V85H5V5Z"
-              stroke="#9AA0A6" stroke-width="6"/>
+            <path d="M5 5H48L67 24V85H5V5Z"
+                  stroke="#9AA0A6"
+                  stroke-width="6"/>
 
-        <path d="M48 5V24H67"
-              stroke="#9AA0A6" stroke-width="6"/>
+            <path d="M48 5V24H67"
+                  stroke="#9AA0A6"
+                  stroke-width="6"/>
 
-        <path d="M22 28V38"
-              stroke="#9AA0A6" stroke-width="7"/>
+            <path d="M22 27V38"
+                  stroke="#9AA0A6"
+                  stroke-width="7"/>
 
-        <path d="M25 61H35L43 68H57"
-              stroke="#9AA0A6" stroke-width="6"/>
+            <path d="M24 61H36L44 68H57"
+                  stroke="#9AA0A6"
+                  stroke-width="6"/>
 
-        <path d="M22 68H30"
-              stroke="#9AA0A6" stroke-width="6"/>
+            <path d="M22 68H30"
+                  stroke="#9AA0A6"
+                  stroke-width="6"/>
+        </svg>
+    </div>
 
-    </svg>
-
-    <h1>
+    <!-- Error heading -->
+    <h1 class="heading">
         This <span id="domain"></span> page
         can't be found
     </h1>
 
+    <!-- Description -->
     <p class="description">
         No webpage was found for the web address:
     </p>
 
-    <div class="url" id="url"></div>
+    <!-- Current URL -->
+    <p class="request-url" id="current-url"></p>
 
-    <p class="error">HTTP ERROR 404</p>
+    <!-- Error code -->
+    <p class="error-code">
+        HTTP ERROR 404
+    </p>
+
+    <!-- Reload -->
+    <button class="reload-button"
+            onclick="window.location.reload()">
+        Reload
+    </button>
 
 </main>
 
-<button class="reload" onclick="location.reload()">
-    Reload
-</button>
-
 <script>
-document.getElementById("domain").textContent =
-    location.hostname;
+(function () {
+    document.getElementById("domain").textContent =
+        window.location.hostname;
 
-document.getElementById("url").textContent =
-    location.href;
+    document.getElementById("current-url").textContent =
+        window.location.href;
+})();
 </script>
 
 </body>
